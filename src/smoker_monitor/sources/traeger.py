@@ -27,8 +27,11 @@ Pro 575 on firmware 02.02.05, switched off (tests/fixtures/traeger_off.json):
         "acc": [ {"type": "probe", "uuid": "p0", "channel": "p0", "con": 0,
                   "probe": {"get_temp": 0, "set_temp": 0, "alarm_fired": 0}} ]
     }, "details": {...}, "settings": {...}, "usage": {...}, ...}
-Still unconfirmed until a capture of a cook: the codes while lit (igniting 4
-to cooling down 8) and a plugged-in probe.
+Confirmed by captures on 24 December 2026: 5 is preheating (68 to 83 °C towards
+a set 120 °C) and 6 is a manual cook. The grill said 6 while still at 102 °C,
+18 °C short of its set temperature, so a grill gets a warm-up grace before "off
+target" can ring (see domain/alarms.py). Still unconfirmed: the other codes
+(igniting 4, custom cook 7, cooling down 8) and a plugged-in probe.
 
 The list of grills (GET /users/self "things") gives each grill's thingName,
 friendlyName (your name for it) and deviceTypeId (its model, see MODELS).
