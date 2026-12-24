@@ -54,7 +54,14 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from smoker_monitor.domain.alarm_state import AlarmState, reconcile, silence_all, step
-from smoker_monitor.domain.alarms import AlarmRules, evaluate, fresh_probes, is_fresh
+from smoker_monitor.domain.alarms import (
+    AlarmRules,
+    evaluate,
+    fresh_probes,
+    is_fresh,
+    track_warm_up,
+    warming_up,
+)
 from smoker_monitor.domain.models import Probe, Snapshot, SourceHealth
 from smoker_monitor.domain.names import gateway_names, grill_names, probe_names
 from smoker_monitor.notifiers.base import Notifier
@@ -153,6 +160,7 @@ class Monitor:
 
         self.state = AlarmState()
         self.live_probes: set[str] = set()
+        self.warm_up: dict[str, datetime | None] = {}  # see alarms.track_warm_up
         self.remembered_probes: dict[str, Probe] = {}  # last copy of each live probe
         self.snapshot: Snapshot | None = None  # the latest combined one
 
@@ -204,12 +212,14 @@ class Monitor:
         snapshot = keep_vanished_probes(snapshot, self.remembered_probes, self.live_probes)
         snapshot = apply_nicknames(snapshot, self.settings)
         self.snapshot = snapshot
+        self.warm_up = track_warm_up(snapshot, self.warm_up, now, self.rules)
         alarms = evaluate(
             snapshot,
             now,
             self.rules,
             custom=self.settings.custom_limits(),
             live_probes=self.live_probes,
+            warming_grills=warming_up(self.warm_up, now),
         )
         self.state = (
             step(self.state, alarms, now) if new_poll else reconcile(self.state, alarms, now)

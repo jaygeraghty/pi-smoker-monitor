@@ -32,7 +32,9 @@ shed never alarms:
 - off target: while cooking (not while lighting or heating up), its
   temperature is more than grill_off_target_c above or below its set
   temperature. Raising the set temperature mid-cook sets this off until the
-  grill catches up.
+  grill catches up. A real Pro 575 says "cooking" while still well short of
+  its set temperature (102 of 120 °C), so a grill that has only just started
+  cooking gets WARM_UP_GRACE to arrive first (see `track_warm_up`).
 - pellets low: below pellets_low_pct (if it has a pellet sensor); 0 switches
   it off.
 
@@ -138,16 +140,20 @@ def evaluate(
     rules: AlarmRules,
     custom: Mapping[str, AlarmSettings] | None = None,
     live_probes: Set[str] | None = None,
+    warming_grills: Set[str] | None = None,
 ) -> tuple[Alarm, ...]:
     """Return every alarm that should be going off right now (empty if all is well).
 
     `custom` holds limits set on the Pi, keyed by device id; each side (high
     or low) that is set replaces ETI's for that device. `live_probes` holds the
     ids of probes seen reporting during this cook (see `fresh_probes`); only
-    those can raise a "gone quiet" alarm.
+    those can raise a "gone quiet" alarm. `warming_grills` holds ids of grills
+    still arriving at their set temperature (see `track_warm_up`): they can't
+    raise "off target" yet.
     """
     custom = custom or {}
     live_probes = live_probes or frozenset()
+    warming_grills = warming_grills or frozenset()
     gateway_limit = timedelta(minutes=rules.gateway_timeout_minutes)
     probe_limit = timedelta(minutes=rules.probe_timeout_minutes)
     found: list[Alarm | None] = []
@@ -211,12 +217,60 @@ def evaluate(
             found.append(check_limit(AlarmKind.PROBE_LOW, probe.id, core, eti.low, mine.low, False))
 
     for grill in snapshot.grills:
-        found.extend(grill_alarms(grill, now, rules, grill.source in failing))
+        found.extend(
+            grill_alarms(grill, now, rules, grill.source in failing, grill.id in warming_grills)
+        )
 
     return tuple(alarm for alarm in found if alarm is not None)
 
 
-def grill_alarms(grill: Grill, now: datetime, rules: AlarmRules, failing: bool) -> list[Alarm]:
+# How long a grill that has just started cooking has to reach its set temperature.
+WARM_UP_GRACE = timedelta(minutes=20)
+
+
+def track_warm_up(
+    snapshot: Snapshot,
+    tracked: Mapping[str, datetime | None],
+    now: datetime,
+    rules: AlarmRules,
+) -> dict[str, datetime | None]:
+    """Remember, for each cooking grill, when it began cooking or that it has arrived.
+
+    A value is the time a grill began cooking while still outside its
+    off-target band, or None once it has been inside the band. A grill that
+    stops cooking is forgotten, so its next cook is tracked afresh. Pass the
+    result back in next time; see `warming_up` for who is still in grace.
+    """
+    result: dict[str, datetime | None] = {}
+    for grill in snapshot.grills:
+        if grill.mode is not GrillMode.COOKING:
+            continue
+        temp, target = grill.celsius(), grill.set_temp_celsius
+        arrived = (
+            temp is not None
+            and target is not None
+            and (abs(temp - target) <= rules.grill_off_target_c)
+        )
+        if grill.id in tracked:
+            before = tracked[grill.id]
+            result[grill.id] = None if arrived or before is None else before
+        else:
+            result[grill.id] = None if arrived else now
+    return result
+
+
+def warming_up(tracked: Mapping[str, datetime | None], now: datetime) -> frozenset[str]:
+    """Ids of grills that began cooking recently and haven't yet reached their set temperature."""
+    return frozenset(
+        grill_id
+        for grill_id, since in tracked.items()
+        if since is not None and now - since < WARM_UP_GRACE
+    )
+
+
+def grill_alarms(
+    grill: Grill, now: datetime, rules: AlarmRules, failing: bool, warming: bool = False
+) -> list[Alarm]:
     """A grill's alarms (see the module docstring). `failing`: its source is down."""
     if not grill.mode.is_on:
         return []  # switched off: nothing to watch
@@ -236,6 +290,7 @@ def grill_alarms(grill: Grill, now: datetime, rules: AlarmRules, failing: bool) 
     if (
         rules.grill_off_target
         and grill.mode is GrillMode.COOKING
+        and not warming
         and temp is not None
         and target is not None
         and abs(temp - target) > rules.grill_off_target_c

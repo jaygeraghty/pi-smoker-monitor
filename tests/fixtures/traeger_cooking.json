@@ -1,0 +1,714 @@
+{
+  "grills": [
+    {
+      "thingName": "GRILL-1",
+      "friendlyName": "My Traeger",
+      "deviceTypeId": "2104",
+      "userId": "VALUE-3",
+      "status": "CONFIRMED",
+      "productId": null,
+      "grillModel": null
+    }
+  ],
+  "messages": [
+    {
+      "topic_thing": "GRILL-1",
+      "seconds_after_start": 1.5,
+      "payload": {
+        "thingName": "GRILL-1",
+        "jobs": [
+          {
+            "currentStatus": {
+              "status": "DELETED",
+              "timestamp": 1795927567
+            },
+            "isFinished": true,
+            "isInProgress": false,
+            "jobId": "Link_Combined_Pro575_020204_04017",
+            "thingName": "GRILL-1"
+          }
+        ],
+        "status": {
+          "ambient": 21,
+          "connected": true,
+          "cook_id": "GRILL-11798133225",
+          "cook_timer_complete": 0,
+          "cook_timer_end": 0,
+          "cook_timer_start": 0,
+          "current_cycle": 0,
+          "current_step": 0,
+          "errors": 0,
+          "grill": 102,
+          "in_custom": 0,
+          "keepwarm": 0,
+          "pellet_level": 35,
+          "probe": 0,
+          "probe_alarm_fired": 0,
+          "probe_con": 0,
+          "probe_set": 0,
+          "real_time": 0,
+          "server_status": 1,
+          "set": 120,
+          "smoke": 0,
+          "sys_timer_complete": 1,
+          "sys_timer_end": 0,
+          "sys_timer_start": 0,
+          "system_status": 6,
+          "time": 1798134477,
+          "units": 0,
+          "acc": [
+            {
+              "channel": "VALUE-4",
+              "con": 0,
+              "type": "probe",
+              "uuid": "VALUE-4",
+              "probe": {
+                "alarm_fired": 0,
+                "get_temp": 0,
+                "set_temp": 0
+              }
+            }
+          ]
+        },
+        "features": {
+          "cold_smoke_enabled": 0,
+          "grill_mode_enabled": 0,
+          "open_loop_mode_enabled": 0,
+          "pellet_sensor_connected": 1,
+          "pellet_sensor_enabled": 1,
+          "super_smoke_enabled": 0,
+          "time": 1750529430,
+          "limits": {
+            "max_grill_temp": 500
+          }
+        },
+        "limits": {
+          "max_grill_temp": 500
+        },
+        "settings": {
+          "config_version": "04.017",
+          "device_type_id": 2104,
+          "feature": 0,
+          "fw_build_num": "20240719.125005",
+          "fw_version": "02.02.05",
+          "language": 0,
+          "rssi": -80,
+          "speaker": 0,
+          "ssid": "VALUE-5",
+          "time": 1798133220,
+          "units": 0
+        },
+        "usage": {
+          "auger": 665575,
+          "cook_cycles": 53,
+          "error_stats": {
+            "auger_disco": 0,
+            "auger_ovrcur": 0,
+            "bad_thermocouple": 1,
+            "fan_disco": 0,
+            "ign_disco": 0,
+            "ignite_fail": 0,
+            "low_ambient": 0,
+            "lowtemp": 0,
+            "overheat": 0
+          },
+          "fan": 737584,
+          "grease_trap_clean_countdown": 5,
+          "grill_clean_countdown": 0,
+          "hotrod": 131247,
+          "runtime": 740071,
+          "time": 1798134415
+        },
+        "custom_cook": {
+          "cook_cycles": [
+            {
+              "cycle_name": "VALUE-6",
+              "populated": 1,
+              "num_steps": 1,
+              "units": 0,
+              "slot_num": 0,
+              "steps": [
+                {
+                  "probe_set_temp": 75,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 220,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "cycle_name": "VALUE-7",
+              "populated": 1,
+              "num_steps": 2,
+              "units": 0,
+              "slot_num": 1,
+              "steps": [
+                {
+                  "probe_set_temp": -15,
+                  "time_set": 12600,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 75,
+                  "use_timer": 1
+                },
+                {
+                  "probe_set_temp": 85,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 2,
+                  "set_temp": 105,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "slot_num": 2,
+              "populated": 0
+            },
+            {
+              "slot_num": 3,
+              "populated": 0
+            },
+            {
+              "slot_num": 4,
+              "populated": 0
+            }
+          ]
+        },
+        "details": {
+          "friendlyName": "My Traeger",
+          "lastConnectedOn": 1798133220,
+          "lat": "VALUE-8",
+          "long": "VALUE-9",
+          "thingName": "GRILL-1",
+          "thingNameLower": "VALUE-10",
+          "userId": "VALUE-3",
+          "deviceType": "2104"
+        },
+        "stateIndex": 16063,
+        "schemaVersion": "1.0"
+      }
+    },
+    {
+      "topic_thing": "GRILL-1",
+      "seconds_after_start": 2.3,
+      "payload": {
+        "thingName": "GRILL-1",
+        "jobs": [],
+        "status": {
+          "pellet_level": 35,
+          "real_time": 0,
+          "time": 1798134519,
+          "errors": 0,
+          "sys_timer_start": 0,
+          "cook_id": "GRILL-11798133225",
+          "probe": 0,
+          "server_status": 0,
+          "units": 0,
+          "grill": 107,
+          "probe_set": 0,
+          "current_step": 0,
+          "system_status": 6,
+          "sys_timer_end": 0,
+          "set": 120,
+          "in_custom": 0,
+          "smoke": 0,
+          "cook_timer_complete": 0,
+          "current_cycle": 0,
+          "probe_alarm_fired": 0,
+          "ambient": 21,
+          "probe_con": 0,
+          "sys_timer_complete": 1,
+          "cook_timer_start": 0,
+          "cook_timer_end": 0,
+          "keepwarm": 0,
+          "connected": true,
+          "acc": [
+            {
+              "channel": "VALUE-4",
+              "con": 0,
+              "type": "probe",
+              "uuid": "VALUE-4",
+              "probe": {
+                "alarm_fired": 0,
+                "get_temp": 0,
+                "set_temp": 0
+              }
+            }
+          ]
+        },
+        "features": {
+          "pellet_sensor_enabled": 1,
+          "pellet_sensor_connected": 1,
+          "open_loop_mode_enabled": 0,
+          "cold_smoke_enabled": 0,
+          "grill_mode_enabled": 0,
+          "time": 1750529430,
+          "super_smoke_enabled": 0,
+          "limits": {
+            "max_grill_temp": 500
+          }
+        },
+        "limits": {
+          "max_grill_temp": 500
+        },
+        "settings": {
+          "rssi": -80,
+          "units": 0,
+          "time": 1798133220,
+          "config_version": "04.017",
+          "feature": 0,
+          "speaker": 0,
+          "device_type_id": 2104,
+          "language": 0,
+          "fw_version": "02.02.05",
+          "ssid": "VALUE-5",
+          "fw_build_num": "20240719.125005"
+        },
+        "usage": {
+          "auger": 665575,
+          "grill_clean_countdown": 0,
+          "time": 1798134415,
+          "error_stats": {
+            "bad_thermocouple": 1,
+            "ignite_fail": 0,
+            "auger_ovrcur": 0,
+            "auger_disco": 0,
+            "lowtemp": 0,
+            "overheat": 0,
+            "low_ambient": 0,
+            "fan_disco": 0,
+            "ign_disco": 0
+          },
+          "fan": 737584,
+          "runtime": 740071,
+          "hotrod": 131247,
+          "grease_trap_clean_countdown": 5,
+          "cook_cycles": 53
+        },
+        "custom_cook": {
+          "cook_cycles": [
+            {
+              "cycle_name": "VALUE-6",
+              "populated": 1,
+              "num_steps": 1,
+              "units": 0,
+              "slot_num": 0,
+              "steps": [
+                {
+                  "probe_set_temp": 75,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 220,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "cycle_name": "VALUE-7",
+              "populated": 1,
+              "num_steps": 2,
+              "units": 0,
+              "slot_num": 1,
+              "steps": [
+                {
+                  "probe_set_temp": -15,
+                  "time_set": 12600,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 75,
+                  "use_timer": 1
+                },
+                {
+                  "probe_set_temp": 85,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 2,
+                  "set_temp": 105,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "slot_num": 2,
+              "populated": 0
+            },
+            {
+              "slot_num": 3,
+              "populated": 0
+            },
+            {
+              "slot_num": 4,
+              "populated": 0
+            }
+          ]
+        },
+        "details": {
+          "friendlyName": "My Traeger",
+          "lastConnectedOn": 1798133220,
+          "lat": "VALUE-8",
+          "long": "VALUE-9",
+          "thingName": "GRILL-1",
+          "thingNameLower": "VALUE-10",
+          "userId": "VALUE-3",
+          "deviceType": "2104"
+        },
+        "stateIndex": 16064,
+        "schemaVersion": "1.0"
+      }
+    },
+    {
+      "topic_thing": "GRILL-1",
+      "seconds_after_start": 21.0,
+      "payload": {
+        "thingName": "GRILL-1",
+        "jobs": [],
+        "status": {
+          "pellet_level": 35,
+          "real_time": 0,
+          "time": 1798134537,
+          "errors": 0,
+          "sys_timer_start": 0,
+          "cook_id": "GRILL-11798133225",
+          "probe": 0,
+          "server_status": 1,
+          "units": 0,
+          "grill": 106,
+          "probe_set": 0,
+          "current_step": 0,
+          "system_status": 6,
+          "sys_timer_end": 0,
+          "set": 120,
+          "in_custom": 0,
+          "smoke": 0,
+          "cook_timer_complete": 0,
+          "current_cycle": 0,
+          "probe_alarm_fired": 0,
+          "ambient": 21,
+          "probe_con": 0,
+          "sys_timer_complete": 1,
+          "cook_timer_start": 0,
+          "cook_timer_end": 0,
+          "keepwarm": 0,
+          "connected": true,
+          "acc": [
+            {
+              "channel": "VALUE-4",
+              "con": 0,
+              "type": "probe",
+              "uuid": "VALUE-4",
+              "probe": {
+                "alarm_fired": 0,
+                "get_temp": 0,
+                "set_temp": 0
+              }
+            }
+          ]
+        },
+        "features": {
+          "pellet_sensor_enabled": 1,
+          "pellet_sensor_connected": 1,
+          "open_loop_mode_enabled": 0,
+          "cold_smoke_enabled": 0,
+          "grill_mode_enabled": 0,
+          "time": 1750529430,
+          "super_smoke_enabled": 0,
+          "limits": {
+            "max_grill_temp": 500
+          }
+        },
+        "limits": {
+          "max_grill_temp": 500
+        },
+        "settings": {
+          "rssi": -80,
+          "units": 0,
+          "time": 1798133220,
+          "config_version": "04.017",
+          "feature": 0,
+          "speaker": 0,
+          "device_type_id": 2104,
+          "language": 0,
+          "fw_version": "02.02.05",
+          "ssid": "VALUE-5",
+          "fw_build_num": "20240719.125005"
+        },
+        "usage": {
+          "auger": 665575,
+          "grill_clean_countdown": 0,
+          "time": 1798134415,
+          "error_stats": {
+            "bad_thermocouple": 1,
+            "ignite_fail": 0,
+            "auger_ovrcur": 0,
+            "auger_disco": 0,
+            "lowtemp": 0,
+            "overheat": 0,
+            "low_ambient": 0,
+            "fan_disco": 0,
+            "ign_disco": 0
+          },
+          "fan": 737584,
+          "runtime": 740071,
+          "hotrod": 131247,
+          "grease_trap_clean_countdown": 5,
+          "cook_cycles": 53
+        },
+        "custom_cook": {
+          "cook_cycles": [
+            {
+              "cycle_name": "VALUE-6",
+              "populated": 1,
+              "num_steps": 1,
+              "units": 0,
+              "slot_num": 0,
+              "steps": [
+                {
+                  "probe_set_temp": 75,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 220,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "cycle_name": "VALUE-7",
+              "populated": 1,
+              "num_steps": 2,
+              "units": 0,
+              "slot_num": 1,
+              "steps": [
+                {
+                  "probe_set_temp": -15,
+                  "time_set": 12600,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 75,
+                  "use_timer": 1
+                },
+                {
+                  "probe_set_temp": 85,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 2,
+                  "set_temp": 105,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "slot_num": 2,
+              "populated": 0
+            },
+            {
+              "slot_num": 3,
+              "populated": 0
+            },
+            {
+              "slot_num": 4,
+              "populated": 0
+            }
+          ]
+        },
+        "details": {
+          "friendlyName": "My Traeger",
+          "lastConnectedOn": 1798133220,
+          "lat": "VALUE-8",
+          "long": "VALUE-9",
+          "thingName": "GRILL-1",
+          "thingNameLower": "VALUE-10",
+          "userId": "VALUE-3",
+          "deviceType": "2104"
+        },
+        "stateIndex": 16065,
+        "schemaVersion": "1.0"
+      }
+    },
+    {
+      "topic_thing": "GRILL-1",
+      "seconds_after_start": 81.1,
+      "payload": {
+        "thingName": "GRILL-1",
+        "jobs": [],
+        "status": {
+          "pellet_level": 35,
+          "real_time": 0,
+          "time": 1798134598,
+          "errors": 0,
+          "sys_timer_start": 0,
+          "cook_id": "GRILL-11798133225",
+          "probe": 0,
+          "server_status": 1,
+          "units": 0,
+          "grill": 110,
+          "probe_set": 0,
+          "current_step": 0,
+          "system_status": 6,
+          "sys_timer_end": 0,
+          "set": 120,
+          "in_custom": 0,
+          "smoke": 0,
+          "cook_timer_complete": 0,
+          "current_cycle": 0,
+          "probe_alarm_fired": 0,
+          "ambient": 21,
+          "probe_con": 0,
+          "sys_timer_complete": 1,
+          "cook_timer_start": 0,
+          "cook_timer_end": 0,
+          "keepwarm": 0,
+          "connected": true,
+          "acc": [
+            {
+              "channel": "VALUE-4",
+              "con": 0,
+              "type": "probe",
+              "uuid": "VALUE-4",
+              "probe": {
+                "alarm_fired": 0,
+                "get_temp": 0,
+                "set_temp": 0
+              }
+            }
+          ]
+        },
+        "features": {
+          "pellet_sensor_enabled": 1,
+          "pellet_sensor_connected": 1,
+          "open_loop_mode_enabled": 0,
+          "cold_smoke_enabled": 0,
+          "grill_mode_enabled": 0,
+          "time": 1750529430,
+          "super_smoke_enabled": 0,
+          "limits": {
+            "max_grill_temp": 500
+          }
+        },
+        "limits": {
+          "max_grill_temp": 500
+        },
+        "settings": {
+          "rssi": -80,
+          "units": 0,
+          "time": 1798133220,
+          "config_version": "04.017",
+          "feature": 0,
+          "speaker": 0,
+          "device_type_id": 2104,
+          "language": 0,
+          "fw_version": "02.02.05",
+          "ssid": "VALUE-5",
+          "fw_build_num": "20240719.125005"
+        },
+        "usage": {
+          "auger": 665575,
+          "grill_clean_countdown": 0,
+          "time": 1798134415,
+          "error_stats": {
+            "bad_thermocouple": 1,
+            "ignite_fail": 0,
+            "auger_ovrcur": 0,
+            "auger_disco": 0,
+            "lowtemp": 0,
+            "overheat": 0,
+            "low_ambient": 0,
+            "fan_disco": 0,
+            "ign_disco": 0
+          },
+          "fan": 737584,
+          "runtime": 740071,
+          "hotrod": 131247,
+          "grease_trap_clean_countdown": 5,
+          "cook_cycles": 53
+        },
+        "custom_cook": {
+          "cook_cycles": [
+            {
+              "cycle_name": "VALUE-6",
+              "populated": 1,
+              "num_steps": 1,
+              "units": 0,
+              "slot_num": 0,
+              "steps": [
+                {
+                  "probe_set_temp": 75,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 220,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "cycle_name": "VALUE-7",
+              "populated": 1,
+              "num_steps": 2,
+              "units": 0,
+              "slot_num": 1,
+              "steps": [
+                {
+                  "probe_set_temp": -15,
+                  "time_set": 12600,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 1,
+                  "set_temp": 75,
+                  "use_timer": 1
+                },
+                {
+                  "probe_set_temp": 85,
+                  "time_set": 0,
+                  "keepwarm": 0,
+                  "smoke": 0,
+                  "step_num": 2,
+                  "set_temp": 105,
+                  "use_timer": 0
+                }
+              ]
+            },
+            {
+              "slot_num": 2,
+              "populated": 0
+            },
+            {
+              "slot_num": 3,
+              "populated": 0
+            },
+            {
+              "slot_num": 4,
+              "populated": 0
+            }
+          ]
+        },
+        "details": {
+          "friendlyName": "My Traeger",
+          "lastConnectedOn": 1798133220,
+          "lat": "VALUE-8",
+          "long": "VALUE-9",
+          "thingName": "GRILL-1",
+          "thingNameLower": "VALUE-10",
+          "userId": "VALUE-3",
+          "deviceType": "2104"
+        },
+        "stateIndex": 16066,
+        "schemaVersion": "1.0"
+      }
+    }
+  ]
+}

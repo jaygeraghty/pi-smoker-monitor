@@ -8,6 +8,7 @@ it will be added too.
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
@@ -17,8 +18,15 @@ from typing import Any
 import pytest
 
 from smoker_monitor.config import TraegerSettings
-from smoker_monitor.domain.alarms import AlarmRules, evaluate
-from smoker_monitor.domain.models import GrillMode, Snapshot
+from smoker_monitor.domain.alarms import (
+    WARM_UP_GRACE,
+    AlarmKind,
+    AlarmRules,
+    evaluate,
+    track_warm_up,
+    warming_up,
+)
+from smoker_monitor.domain.models import GrillMode, Reading, Snapshot
 from smoker_monitor.sources import traeger
 from smoker_monitor.sources.base import SourceError
 from smoker_monitor.sources.traeger import (
@@ -357,6 +365,11 @@ def test_real_capture_raises_no_alarms() -> None:
 # ------------------------------------------------ real capture: preheating ---
 
 
+def seen(snapshot: Snapshot) -> datetime:
+    """When the grill sent this status: the time to judge it at (not the wall clock)."""
+    return snapshot.grills[0].last_seen
+
+
 def preheating_capture(index: int) -> Snapshot:
     """The real (redacted) capture of a Pro 575 preheating, one of its four messages."""
     path = Path(__file__).parent / "fixtures" / "traeger_preheating.json"
@@ -387,7 +400,78 @@ def test_preheating_capture_has_no_probe_and_raises_no_alarm() -> None:
     for index in range(4):
         snapshot = preheating_capture(index)
         assert snapshot.probes == ()
-        assert evaluate(snapshot, snapshot.taken_at, AlarmRules()) == ()
+        assert evaluate(snapshot, seen(snapshot), AlarmRules()) == ()
+
+
+# -------------------------------------------------- real capture: cooking ---
+
+
+def cooking_capture(index: int) -> Snapshot:
+    """The real (redacted) capture of a Pro 575 just after it began cooking."""
+    path = Path(__file__).parent / "fixtures" / "traeger_cooking.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    message = raw["messages"][index]
+    stamp = float(message["payload"]["status"]["time"])
+    latest = {
+        message["topic_thing"]: GrillMessage(message["topic_thing"], message["payload"], stamp)
+    }
+    return to_snapshot(raw["grills"], latest, datetime.fromtimestamp(stamp - 5, UTC))
+
+
+def test_cooking_capture_is_status_6_and_still_short_of_its_set_temperature() -> None:
+    [grill] = cooking_capture(0).grills
+    assert grill.mode is GrillMode.COOKING  # system_status 6: a manual cook
+    assert (grill.celsius(), grill.set_temp_celsius) == (102.0, 120.0)
+    assert cooking_capture(0).probes == ()  # still no probe plugged in
+
+
+def test_a_grill_that_has_just_begun_cooking_is_not_off_target_yet() -> None:
+    """The real grill said "cooking" 18 °C short, past the 14 °C off-target limit."""
+    snapshot = cooking_capture(0)
+    now = seen(snapshot)
+    tracked = track_warm_up(snapshot, {}, now, AlarmRules())
+    assert tracked == {"traeger:GRILL-1": now}
+
+    kinds = {a.kind for a in evaluate(snapshot, now, AlarmRules())}
+    assert AlarmKind.GRILL_OFF_TARGET in kinds  # without the grace it would ring...
+    warming = warming_up(tracked, now)
+    kinds = {a.kind for a in evaluate(snapshot, now, AlarmRules(), warming_grills=warming)}
+    assert AlarmKind.GRILL_OFF_TARGET not in kinds  # ...with it, it waits
+
+
+def test_the_grace_ends_after_twenty_minutes() -> None:
+    snapshot = cooking_capture(0)
+    began = seen(snapshot)
+    tracked = track_warm_up(snapshot, {}, began, AlarmRules())
+    assert warming_up(tracked, began + WARM_UP_GRACE - timedelta(seconds=1))
+    assert not warming_up(tracked, began + WARM_UP_GRACE)  # a grill stuck cold must alarm
+
+
+def test_once_arrived_a_later_drop_is_not_excused() -> None:
+    rules = AlarmRules()
+    cold, there = cooking_capture(0), cooking_capture(3)
+    tracked = track_warm_up(cold, {}, seen(cold), rules)
+    on_target = cooking_capture(3)
+    # Pretend the grill reached its set temperature, then dropped back again.
+    arrived = replace_temp(on_target, 119.0)
+    tracked = track_warm_up(arrived, tracked, seen(arrived), rules)
+    assert tracked == {"traeger:GRILL-1": None}
+    tracked = track_warm_up(cold, tracked, seen(cold), rules)  # door left open
+    assert warming_up(tracked, seen(cold)) == frozenset()
+    assert there  # (kept to show both captures are used)
+
+
+def test_a_grill_that_stops_cooking_is_forgotten() -> None:
+    cooking = cooking_capture(0)
+    tracked = track_warm_up(cooking, {}, seen(cooking), AlarmRules())
+    preheating = preheating_capture(0)
+    assert track_warm_up(preheating, tracked, seen(preheating), AlarmRules()) == {}
+
+
+def replace_temp(snapshot: Snapshot, celsius: float) -> Snapshot:
+    [grill] = snapshot.grills
+    moved = dataclasses.replace(grill, temp=Reading(celsius, grill.temp.taken_at))
+    return dataclasses.replace(snapshot, grills=(moved,))
 
 
 @pytest.mark.parametrize(
