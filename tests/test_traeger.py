@@ -354,6 +354,42 @@ def test_real_capture_raises_no_alarms() -> None:
     assert evaluate(snapshot, RECEIVED, AlarmRules()) == ()
 
 
+# ------------------------------------------------ real capture: preheating ---
+
+
+def preheating_capture(index: int) -> Snapshot:
+    """The real (redacted) capture of a Pro 575 preheating, one of its four messages."""
+    path = Path(__file__).parent / "fixtures" / "traeger_preheating.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    message = raw["messages"][index]
+    stamp = float(message["payload"]["status"]["time"])
+    latest = {
+        message["topic_thing"]: GrillMessage(message["topic_thing"], message["payload"], stamp)
+    }
+    return to_snapshot(raw["grills"], latest, datetime.fromtimestamp(stamp - 5, UTC))
+
+
+def test_preheating_capture_is_a_lit_grill_heating_up() -> None:
+    [grill] = preheating_capture(0).grills
+    assert grill.mode is GrillMode.PREHEATING
+    assert grill.mode.is_on
+    assert (grill.celsius(), grill.set_temp_celsius) == (68.0, 120.0)
+    assert grill.pellet_pct == 35
+    assert grill.ambient_celsius == 20.0
+
+
+def test_preheating_capture_climbs_towards_its_set_temperature() -> None:
+    temps = [preheating_capture(i).grills[0].celsius() for i in range(4)]
+    assert temps == [68.0, 76.0, 80.0, 83.0]
+
+
+def test_preheating_capture_has_no_probe_and_raises_no_alarm() -> None:
+    for index in range(4):
+        snapshot = preheating_capture(index)
+        assert snapshot.probes == ()
+        assert evaluate(snapshot, snapshot.taken_at, AlarmRules()) == ()
+
+
 @pytest.mark.parametrize(
     ("stamp", "expected"),
     [
