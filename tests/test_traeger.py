@@ -470,7 +470,7 @@ def test_a_grill_that_stops_cooking_is_forgotten() -> None:
 
 def replace_temp(snapshot: Snapshot, celsius: float) -> Snapshot:
     [grill] = snapshot.grills
-    moved = dataclasses.replace(grill, temp=Reading(celsius, grill.temp.taken_at))
+    moved = dataclasses.replace(grill, temp=Reading(celsius, grill.last_seen))
     return dataclasses.replace(snapshot, grills=(moved,))
 
 
